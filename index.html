@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapa de abonos – Estadio Diego A. Maradona</title>
-<meta name="claude:search" content="Mapa interactivo de butacas de dos plateas de un estadio de fútbol, la Platea Baja Bichi Borghi y la Platea Media Adrián Domenech. Cada butaca aparece como un cuadradito coloreado según su estado, con filtro por sector que hace zoom, buscador de butaca y aviso de próxima liberación de butacas. Parecido a un selector de asientos de una boletería online.">
+<meta name="claude:search" content="Mapa interactivo de butacas de dos plateas de un estadio de fútbol, la Platea Baja Bichi Borghi y la Platea Media Adrián Domenech. Cada butaca aparece como un cuadradito coloreado según su estado, con filtro por sector que hace zoom y buscador de butaca. Parecido a un selector de asientos de una boletería online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,7 @@ header p{margin:0 0 18px;opacity:.92;max-width:70ch}
 <header><div class="wrap">
 <h1>Estadio Diego Armando Maradona</h1>
 <p>Disponibilidad de abonos en la Platea Baja Bichi Borghi y la Platea Media Adrián Domenech. Tocá una butaca o buscá su número.</p>
-<p class="upd">Última actualización: <time datetime="2026-12-20T20:07-03:00">20/12/2026 a las 20:07 h</time></p>
+<p class="upd">Última actualización: <time datetime="2026-12-20T20:08-03:00">20/12/2026 a las 20:08 h</time></p>
 <p class="live">Este mapa no se actualiza en línea: muestra el estado de las butacas a la fecha y hora indicadas.</p>
 <div class="tabs" role="tablist">
 <button role="tab" id="t-BB" aria-selected="true">Platea Baja Bichi Borghi</button>
@@ -47,7 +47,7 @@ header p{margin:0 0 18px;opacity:.92;max-width:70ch}
 .stat b{display:block;font-size:32px;line-height:1.1;font-weight:800}
 .stat span{color:var(--mute);font-size:14px}
 .stat.l b{color:var(--libre)}.stat.o b{color:var(--ocup)}
-.note{font-size:14px;color:var(--mute);margin:14px 0 0}
+.note{font-size:14px;color:var(--mute);margin:22px 0 0}
 .aviso{margin:22px 0 0;padding:14px 18px;border-radius:12px;background:light-dark(#fff1b8,#3d3208);color:light-dark(#3d2f00,#ffe58a);font-weight:700;font-size:17px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
@@ -61,7 +61,6 @@ header p{margin:0 0 18px;opacity:.92;max-width:70ch}
 .ctl label{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px}
 </style>
 <main class="wrap">
-<p class="aviso">El lunes 21 se disponibilizarán todas las butacas no renovadas.</p>
 <p class="note" id="note"></p>
 <div class="bar">
 <div class="legend" id="legend"></div>
@@ -141,7 +140,7 @@ function build(){
  if(sel)pick(sel,false);
  // stats
  $('note').textContent=p.note;
- const used=['l','r','o'];
+ const used=['l','r','o'].filter(k=>k!=='r'||[...seats.values()].some(v=>v.st==='r'));
  $('legend').innerHTML=used.map(k=>`<span><i style="background:${COL[k]}"></i>${LAB[k]}</span>`).join('');
  $('info').textContent='Tocá una butaca para ver su número y estado.';hit=null;$('q').placeholder=cur==='BB'?'Buscar butaca (ej. 611)':'Buscar butaca (ej. 512)';$('q').value='';
 }
